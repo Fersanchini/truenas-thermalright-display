@@ -184,21 +184,31 @@ Se creó una imagen Docker multi-etapa para automatizar:
 2. Compilación automática.
 3. Generación de una imagen ligera de producción.
 
-### Consideración sobre versiones
+### Versión congelada para garantizar reproducibilidad
 
-La imagen Docker se construye descargando el proyecto:
+Inicialmente el Dockerfile descargaba siempre la versión más reciente disponible del proyecto:
 
 ```text
 https://github.com/Some1sm/thermalright-lcd
 ```
 
-Actualmente el Dockerfile utiliza la versión más reciente disponible en el repositorio del proyecto.
+Aunque este funcionamiento permitía beneficiarse automáticamente de futuras mejoras, también suponía el riesgo de incorporar cambios no validados.
 
-Esto implica que una reconstrucción futura de la imagen podría incluir cambios no validados previamente.
+Para garantizar que cualquier reconstrucción futura utilice exactamente la misma versión que fue probada durante el desarrollo del proyecto, se decidió fijar el siguiente commit:
 
-Como mejora futura, se recomienda fijar una versión concreta o un commit específico para garantizar la reproducibilidad completa de la solución.
+```text
+9ab0e71
+```
+
+El Dockerfile fuerza el uso de dicho commit durante la construcción de la imagen.
 
 Resultado:
+
+✅ Reconstrucciones reproducibles.
+
+✅ Mismo software utilizado durante las pruebas.
+
+✅ Protección frente a cambios futuros no validados.
 
 ✅ Dockerfile funcional.
 
