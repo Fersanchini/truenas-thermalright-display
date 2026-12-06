@@ -134,6 +134,7 @@ Información observada durante las pruebas:
 - Temperatura de CPU.
 - Frecuencia de CPU (MHz).
 - Uso de CPU (%).
+- Actualmente no se muestra el consumo en W
 
 La información debe actualizarse automáticamente sin intervención del usuario.
 
