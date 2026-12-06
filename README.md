@@ -30,7 +30,7 @@ Detectado correctamente:
 ✅ Visualización de uso CPU.
 
 ### Información detectada
-```
+```text
 PM=80
 SUB=96
 layout=lf12
@@ -58,7 +58,10 @@ Se ha creado correctamente una imagen Docker pública del proyecto mediante GitH
 ghcr.io/fersanchini/truenas-thermalright-display:latest
 
 ### Descarga manual
+```bash
 docker pull ghcr.io/fersanchini/truenas-thermalright-display:latest
+```
+
 
 ### Resultado obtenido
 ✅ Construcción automática mediante GitHub Actions.
