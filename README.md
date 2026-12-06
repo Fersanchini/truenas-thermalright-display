@@ -39,11 +39,17 @@ layout=lf12
 ### Estado del proyecto
 
 ✅ Hardware validado.
+
 ✅ Detección HID funcional.
+
 ✅ Comunicación con la pantalla operativa.
+
 ✅ Visualización de temperatura CPU.
+
 ✅ Visualización de frecuencia CPU.
+
 ✅ Visualización de uso CPU.
+
 ✅ Compilación correcta de thermalright-lcd.
 
 ## Hito 3 - Imagen Docker publicada
@@ -57,13 +63,19 @@ docker pull ghcr.io/fersanchini/truenas-thermalright-display:latest
 
 ### Resultado obtenido
 ✅ Construcción automática mediante GitHub Actions.
+
 ✅ Publicación automática en GitHub Container Registry (GHCR).
+
 ✅ Imagen pública accesible para cualquier usuario.
+
 ✅ Preparada para ser utilizada desde TrueNAS SCALE.
 
 ### Próximos pasos
 ⬜ Crear truenas/app.yaml.
+
 ⬜ Probar despliegue desde cero en TrueNAS.
+
 ⬜ Documentar procedimiento completo de instalación.
+
 ⬜ Publicar guía definitiva para usuarios.
 
