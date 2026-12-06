@@ -1,0 +1,44 @@
+# ==========================================
+# TrueNAS Thermalright Display
+# Configuración de despliegue para TrueNAS
+# ==========================================
+#
+# Este archivo permite desplegar la imagen
+# Docker publicada en GitHub Container Registry
+# y dar acceso al dispositivo HID utilizado
+# por el Thermalright Peerless Assassin 140 Digital.
+#
+# Imagen utilizada:
+# ghcr.io/fersanchini/truenas-thermalright-display:latest
+#
+# ==========================================
+
+services:
+
+  # Servicio principal encargado de ejecutar
+  # el daemon thermalright-lcd.
+  thermalright:
+
+    # Imagen Docker generada automáticamente
+    # mediante GitHub Actions y publicada en GHCR.
+    image: ghcr.io/fersanchini/truenas-thermalright-display:latest
+    
+    # Reiniciar automáticamente el contenedor
+    # si TrueNAS o Docker se reinician.
+    restart: unless-stopped
+
+    # Exponer el dispositivo HID del disipador
+    # dentro del contenedor Docker.
+    #
+    # Sin este mapeo la aplicación no podrá
+    # comunicarse con la pantalla Thermalright.
+    devices:
+      - /dev/hidraw0:/dev/hidraw0
+
+    # Dispositivo detectado durante las pruebas:
+    #
+    # VID:PID 0416:8001
+    # Nuvoton HID Transfer
+    #
+    # Normalmente se detecta como:
+    # /dev/hidraw0
