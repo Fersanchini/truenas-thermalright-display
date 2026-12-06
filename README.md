@@ -5,7 +5,10 @@ Proyecto para ejecutar la pantalla del Thermalright Peerless Assassin 140 Digita
 
 ### Hardware detectado
 VID/PID:
+
+```text
 0416:8001
+```
 
 Identificado como:
 
