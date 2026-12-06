@@ -184,6 +184,20 @@ Se creó una imagen Docker multi-etapa para automatizar:
 2. Compilación automática.
 3. Generación de una imagen ligera de producción.
 
+### Consideración sobre versiones
+
+La imagen Docker se construye descargando el proyecto:
+
+```text
+https://github.com/Some1sm/thermalright-lcd
+```
+
+Actualmente el Dockerfile utiliza la versión más reciente disponible en el repositorio del proyecto.
+
+Esto implica que una reconstrucción futura de la imagen podría incluir cambios no validados previamente.
+
+Como mejora futura, se recomienda fijar una versión concreta o un commit específico para garantizar la reproducibilidad completa de la solución.
+
 Resultado:
 
 ✅ Dockerfile funcional.
