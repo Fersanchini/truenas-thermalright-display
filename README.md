@@ -1,44 +1,10 @@
 # TrueNAS Thermalright Display
+
 Proyecto para ejecutar la pantalla del Thermalright Peerless Assassin 140 Digital en TrueNAS SCALE mediante Docker.
 
-## Estado actual
+## Estado del proyecto
 
-### Hardware detectado
-VID/PID:
-
-```text
-0416:8001
-```
-
-Identificado como:
-
-Nuvoton HID Transfer
-
-### Detección HID
-Detectado correctamente:
-/dev/hidraw0
-
-### Resultado de las pruebas
-
-✅ Acceso al dispositivo desde Docker.
-
-✅ Compilación correcta de thermalright-lcd.
-
-✅ Comunicación correcta con la pantalla.
-
-✅ Visualización de temperatura CPU.
-
-✅ Visualización de frecuencia CPU.
-
-✅ Visualización de uso CPU.
-
-### Información detectada
-```text
-PM=80
-SUB=96
-layout=lf12
-```
-### Estado del proyecto
+Estado actual:
 
 ✅ Hardware validado.
 
@@ -52,35 +18,139 @@ layout=lf12
 
 ✅ Visualización de uso CPU.
 
-✅ Compilación correcta de thermalright-lcd.
+✅ Imagen Docker publicada en GitHub Container Registry (GHCR).
 
-## Hito 3 - Imagen Docker publicada
-Se ha creado correctamente una imagen Docker pública del proyecto mediante GitHub Actions.
+✅ Despliegue validado desde TrueNAS mediante Install via YAML.
 
-### Imagen disponible
+---
+
+## Información del hardware validada
+
+### VID/PID
+
+```text
+0416:8001
+```
+
+### Identificación USB
+
+```text
+Nuvoton HID Transfer
+```
+
+### Dispositivo detectado en Linux
+
+```text
+/dev/hidraw0
+```
+
+### Layout detectado automáticamente
+
+```text
+PM=80
+SUB=96
+layout=lf12
+```
+
+---
+
+## Imagen Docker
+
+Imagen pública disponible:
+
+```text
 ghcr.io/fersanchini/truenas-thermalright-display:latest
+```
 
-### Descarga manual
+Descarga manual:
+
 ```bash
 docker pull ghcr.io/fersanchini/truenas-thermalright-display:latest
 ```
 
+---
 
-### Resultado obtenido
-✅ Construcción automática mediante GitHub Actions.
+## Instalación rápida
 
-✅ Publicación automática en GitHub Container Registry (GHCR).
+1. Ir a:
 
-✅ Imagen pública accesible para cualquier usuario.
+```text
+Apps
+→ Install via YAML
+```
 
-✅ Preparada para ser utilizada desde TrueNAS SCALE.
+2. Utilizar el contenido de:
 
-### Próximos pasos
-⬜ Crear truenas/app.yaml.
+```text
+truenas/app.yaml
+```
 
-⬜ Probar despliegue desde cero en TrueNAS.
+3. Introducir un nombre para la aplicación:
 
-⬜ Documentar procedimiento completo de instalación.
+```text
+thermalright-display
+```
 
-⬜ Publicar guía definitiva para usuarios.
+4. Desplegar la aplicación.
 
+---
+
+## Documentación
+
+### Instalación
+
+- [Instalación desde cero](docs/instalacion-desde-cero.md)
+
+### Historial del proyecto
+
+- [Historial del proyecto](docs/historial-del-proyecto.md)
+
+### Solución de problemas
+
+- [Solución de problemas](docs/solucion-de-problemas.md)
+
+---
+
+## Resultado esperado
+
+La aplicación debe aparecer en TrueNAS con estado:
+
+```text
+Corriendo
+```
+
+y la pantalla debe mostrar:
+
+- Temperatura CPU.
+- Frecuencia CPU.
+- Uso CPU.
+
+actualizados en tiempo real.
+
+---
+
+## Estructura del repositorio
+
+```text
+README.md
+docker/
+├── Dockerfile
+
+truenas/
+├── app.yaml
+
+docs/
+├── instalacion-desde-cero.md
+├── historial-del-proyecto.md
+└── solucion-de-problemas.md
+
+.github/
+└── workflows/
+    └── build.yml
+```
+
+---
+
+## Licencia
+
+Este proyecto se distribuye bajo licencia MIT.
