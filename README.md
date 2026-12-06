@@ -14,6 +14,7 @@ Detectado correctamente:
 
 /dev/hidraw0
 Resultado de las pruebas
+
 ✅ Acceso al dispositivo desde Docker.
 
 ✅ Compilación correcta de thermalright-lcd.
