@@ -22,6 +22,8 @@ Estado actual:
 
 ✅ Despliegue validado desde TrueNAS mediante Install via YAML.
 
+✅ Software congelado en el commit validado durante las pruebas.
+
 ---
 
 ## Información del hardware validada
