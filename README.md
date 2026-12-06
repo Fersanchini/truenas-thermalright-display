@@ -30,12 +30,13 @@ Detectado correctamente:
 ✅ Visualización de uso CPU.
 
 ### Información detectada
+```
 PM=80
 
 SUB=96
 
 layout=lf12
-
+```
 ### Estado del proyecto
 
 ✅ Hardware validado.
