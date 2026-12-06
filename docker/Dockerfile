@@ -39,4 +39,4 @@ COPY --from=builder /build/target/release/thermalright-lcd /usr/local/bin/therma
 
 # Comando que se ejecutará automáticamente
 # cuando el contenedor arranque.
-CMD ["thermalright-lcd"]
+CMD ["/usr/local/bin/thermalright-lcd"]
