@@ -1,19 +1,21 @@
-# truenas-thermalright-display
-Proyecto para ejecutar la pantalla Thermalright Peerless Assassin 140 Digital en TrueNAS SCALE mediante Docker.
+# TrueNAS Thermalright Display
+Proyecto para ejecutar la pantalla del Thermalright Peerless Assassin 140 Digital en TrueNAS SCALE mediante Docker.
 
-Estado actual
-Hardware detectado
+# Estado actual
+
+## Hardware detectado
 VID/PID:
-
 0416:8001
+
 Identificado como:
 
 Nuvoton HID Transfer
-Detección HID
-Detectado correctamente:
 
+## Detección HID
+Detectado correctamente:
 /dev/hidraw0
-Resultado de las pruebas
+
+## Resultado de las pruebas
 
 ✅ Acceso al dispositivo desde Docker.
 
@@ -27,9 +29,10 @@ Resultado de las pruebas
 
 ✅ Visualización de uso CPU.
 
-Información detectada
+## Información detectada
 PM=80
 SUB=96
 layout=lf12
-Estado
+
+## Estado
 Proyecto funcional. Pendiente de empaquetar en una imagen Docker reproducible.
