@@ -32,9 +32,7 @@ Detectado correctamente:
 ### Información detectada
 ```
 PM=80
-
 SUB=96
-
 layout=lf12
 ```
 ### Estado del proyecto
