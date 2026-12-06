@@ -1,1 +1,63 @@
+# ==========================================
+# Construcción automática de imagen Docker
+# ==========================================
+#
+# Este workflow se ejecuta automáticamente
+# cuando se suben cambios al repositorio.
+#
+# Objetivo:
+# Construir y publicar automáticamente
+# la imagen Docker del proyecto
+# thermalright-lcd para TrueNAS.
+#
+# ==========================================
 
+name: Construcción de imagen Docker
+
+# Indica cuándo debe ejecutarse el workflow.
+on:
+  # Ejecutar cada vez que se haga push al repositorio.
+  push:
+
+# Trabajos que ejecutará GitHub.
+jobs:
+  construir:
+    name: Construir imagen Docker
+
+    # Máquina temporal utilizada por GitHub.
+    runs-on: ubuntu-latest
+
+    # Permisos necesarios para publicar imágenes Docker
+    # en GitHub Container Registry (GHCR).
+    permissions:
+      contents: read
+      packages: write
+      
+    # Pasos que ejecutará el trabajo.
+    steps:
+
+      # Descarga el contenido del repositorio.
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      # Configura Docker Buildx para construir imágenes Docker.
+      - name: Configurar Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # Iniciar sesión en GitHub Container Registry (GHCR)
+      # para poder publicar imágenes Docker.
+      - name: Iniciar sesión en GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Construir y publicar la imagen Docker en GHCR.
+      - name: Construir y publicar imagen
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          push: true
+          tags: ghcr.io/fersanchini/truenas-thermalright-display:latest
